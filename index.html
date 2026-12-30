@@ -1,0 +1,1752 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mathematics With Sudesh</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #172b4d;
+}
+
+header {
+    background: #102b50;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+nav {
+    background: #1d4778;
+    padding: 18px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+nav a.active {
+    color: #ffd166;
+}
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+/* HOME FULL SCREEN BACKGROUND */
+
+.welcome {
+    position: relative;
+    min-height: calc(100vh - 150px);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 65px 20px;
+    background: #102b50;
+    overflow: hidden;
+    isolation: isolate;
+    color: white;
+}
+
+.home-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+    display: none;
+}
+
+.home-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(5, 18, 38, 0.65),
+        rgba(5, 18, 38, 0.72)
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+.welcome h2 {
+    font-size: 42px;
+    color: white;
+    margin: 15px 0;
+    text-shadow: 2px 3px 8px #000;
+}
+
+.welcome p {
+    font-size: 19px;
+    color: white;
+    text-shadow: 1px 2px 5px #000;
+    line-height: 1.6;
+}
+
+.home-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+}
+
+.home-photo-controls {
+    position: relative;
+    z-index: 2;
+    margin-top: 35px;
+}
+
+.photo-input {
+    display: none;
+}
+
+.photo-btn {
+    display: inline-block;
+    background: #1d4778;
+    color: white;
+    padding: 12px 22px;
+    margin: 6px;
+    border: 1px solid white;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.photo-btn:hover {
+    background: #285e99;
+}
+
+.photo-delete-btn {
+    background: #a82f2f;
+}
+
+.photo-delete-btn:hover {
+    background: #d13b3b;
+}
+
+.btn {
+    display: inline-block;
+    background: #1d4778;
+    color: white;
+    padding: 14px 28px;
+    margin-top: 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    border: 1px solid white;
+    text-shadow: none;
+}
+
+.btn:hover {
+    background: #285e99;
+}
+
+/* CLASSES */
+
+.classes {
+    text-align: center;
+    padding: 55px 15px;
+}
+
+.class-box {
+    display: inline-block;
+    background: white;
+    padding: 30px;
+    margin: 12px;
+    width: 145px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #d5dce7;
+    font-weight: bold;
+    text-decoration: none;
+    color: #172b4d;
+}
+
+/* ABOUT SECTION - BACKGROUND PHOTO ADDED */
+
+.about {
+    position: relative;
+    background:
+        linear-gradient(
+            rgba(5, 18, 38, 0.55),
+            rgba(5, 18, 38, 0.65)
+        ),
+        url("about-background.jpg") center center / cover no-repeat;
+    padding: 60px 20px;
+    text-align: center;
+    min-height: 400px;
+}
+
+.about h2 {
+    color: white;
+    font-size: 30px;
+    text-shadow: 2px 2px 6px #000;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+    line-height: 1.8;
+    text-align: left;
+}
+
+.about-content h3 {
+    text-align: center;
+}
+
+.about-content p {
+    font-size: 17px;
+    color: #333;
+}
+
+.edit-area {
+    display: none;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #f4f7fc;
+    border-radius: 12px;
+}
+
+.edit-area textarea {
+    width: 100%;
+    min-height: 280px;
+    padding: 15px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+    border: 1px solid #aaa;
+    border-radius: 7px;
+    resize: vertical;
+}
+
+/* BUTTONS */
+
+.edit-btn,
+.save-btn,
+.cancel-btn {
+    border: none;
+    padding: 12px 25px;
+    margin: 12px 5px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.edit-btn,
+.save-btn {
+    background: #1d4778;
+    color: white;
+}
+
+.cancel-btn {
+    background: #777;
+    color: white;
+}
+
+/* LESSONS */
+
+.lessons {
+    text-align: center;
+    padding: 40px 15px;
+    background: white;
+    min-height: 400px;
+}
+
+.lesson-form {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #f4f7fc;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #d5dce7;
+    text-align: left;
+}
+
+.lesson-form h3 {
+    text-align: center;
+    color: #102b50;
+}
+
+.lesson-label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.lesson-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #aaa;
+    border-radius: 7px;
+    font-size: 16px;
+    background: white;
+}
+
+.lesson-file-info {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.lesson-save {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: #1d4778;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.lesson-save:hover {
+    background: #285e99;
+}
+
+.lesson-filter {
+    max-width: 650px;
+    margin: 30px auto 15px;
+    text-align: left;
+}
+
+.lesson-group {
+    max-width: 850px;
+    margin: 22px auto;
+    padding: 20px;
+    background: #f4f7fc;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 3px 10px #d5dce7;
+}
+
+.lesson-group h3 {
+    color: #102b50;
+    border-bottom: 2px solid #1d4778;
+    padding-bottom: 12px;
+}
+
+.lesson-item {
+    background: white;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.lesson-item h4 {
+    margin-top: 0;
+    color: #1d4778;
+}
+
+.lesson-media {
+    width: 100%;
+    max-height: 450px;
+    margin-top: 12px;
+    border-radius: 7px;
+    background: #eee;
+}
+
+.lesson-audio {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.lesson-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #1d4778;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.lesson-delete {
+    display: inline-block;
+    margin-top: 12px;
+    margin-left: 7px;
+    padding: 10px 16px;
+    background: #a82f2f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.no-lessons {
+    color: #666;
+    padding: 25px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: white;
+    text-align: center;
+    padding: 55px 15px;
+    min-height: 400px;
+}
+
+.contact-numbers {
+    margin: 25px auto;
+    max-width: 450px;
+}
+
+.contact-number {
+    background: #f4f7fc;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 7px;
+    font-size: 18px;
+}
+
+.contact-number a {
+    color: #1d4778;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.number-input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    font-size: 16px;
+    border: 1px solid #aaa;
+    border-radius: 7px;
+}
+
+footer {
+    background: #102b50;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .welcome {
+        min-height: calc(100vh - 160px);
+        padding: 45px 15px;
+    }
+
+    .welcome h2 {
+        font-size: 30px;
+    }
+
+    .welcome p {
+        font-size: 16px;
+    }
+
+    .home-background {
+        object-position: center;
+    }
+
+    .lesson-form {
+        padding: 17px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MATHEMATICS WITH SUDESH</h1>
+    <p>Learn Mathematics Easily</p>
+</header>
+
+<nav>
+    <a href="#home" class="active" onclick="showPage('home', this)">Home</a>
+    <a href="#about" onclick="showPage('about', this)">About</a>
+    <a href="#classes" onclick="showPage('classes', this)">Classes</a>
+    <a href="#lessons" onclick="showPage('lessons', this)">Lessons</a>
+    <a href="#contact" onclick="showPage('contact', this)">Contact</a>
+</nav>
+
+<!-- HOME -->
+
+<section class="welcome page-section active" id="home">
+
+    <img
+        id="homeBackground"
+        class="home-background"
+        alt=""
+    >
+
+    <div class="home-overlay"></div>
+
+    <div class="home-content">
+
+        <h2>Welcome to Mathematics Class</h2>
+
+        <p>Learn Mathematics with confidence.</p>
+
+        <p>Grade 6 - Grade 11 Mathematics Education</p>
+
+        <a href="#classes" class="btn"
+           onclick="showPage('classes', document.querySelectorAll('nav a')[2])">
+           Explore Our Classes
+        </a>
+
+    </div>
+
+    <div class="home-photo-controls">
+
+        <input
+            type="file"
+            id="photoInput"
+            class="photo-input"
+            accept="image/*"
+            onchange="uploadHomePhoto(event)"
+        >
+
+        <button
+            class="photo-btn"
+            onclick="document.getElementById('photoInput').click()"
+        >
+            Add / Change Background Photo
+        </button>
+
+        <button
+            class="photo-btn photo-delete-btn"
+            onclick="deleteHomePhoto()"
+        >
+            Remove Photo
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about page-section" id="about">
+
+    <h2>About Us</h2>
+
+    <div class="about-content" id="aboutContent">
+
+        <h3>MATHEMATICS WITH SUDESH</h3>
+
+        <p>Welcome to MATHEMATICS WITH SUDESH!</p>
+
+        <p>
+            Mathematics With Sudesh is a mathematics
+            learning platform for students from
+            Grade 6 to Grade 11.
+        </p>
+
+        <p>
+            Our goal is to make mathematics easy,
+            interesting, and enjoyable for every student.
+        </p>
+
+        <p>
+            We explain mathematical concepts in a
+            simple and clear way. Students can improve
+            their mathematical knowledge through lessons,
+            notes, videos, and practice activities.
+        </p>
+
+        <p>
+            We believe that every student can learn
+            mathematics with proper guidance and practice.
+        </p>
+
+        <h3>Our Mission</h3>
+
+        <p>
+            To help every student understand mathematics
+            and achieve success.
+        </p>
+
+    </div>
+
+    <button class="edit-btn" onclick="openEditor()">
+        Edit About
+    </button>
+
+    <div class="edit-area" id="editArea">
+
+        <h3>Edit About Details</h3>
+
+        <textarea id="aboutText"></textarea>
+
+        <br>
+
+        <button class="save-btn" onclick="saveAbout()">
+            Save
+        </button>
+
+        <button class="cancel-btn" onclick="cancelEdit()">
+            Cancel
+        </button>
+
+    </div>
+
+</section>
+
+<!-- CLASSES -->
+
+<section class="classes page-section" id="classes">
+
+    <h2>Our Classes</h2>
+
+    <p>Select Your Grade</p>
+
+    <a href="grade6.html" class="class-box">Grade 6</a>
+    <a href="grade7.html" class="class-box">Grade 7</a>
+    <a href="grade8.html" class="class-box">Grade 8</a>
+    <a href="grade9.html" class="class-box">Grade 9</a>
+    <a href="grade10.html" class="class-box">Grade 10</a>
+    <a href="grade11.html" class="class-box">Grade 11</a>
+
+</section>
+
+<!-- LESSONS -->
+
+<section class="lessons page-section" id="lessons">
+
+    <h2>Lessons</h2>
+
+    <p>Add and manage learning materials for each grade.</p>
+
+    <!-- ADD LESSON FORM -->
+
+    <div class="lesson-form">
+
+        <h3>Add New Learning Material</h3>
+
+        <label class="lesson-label" for="lessonUnit">
+            1. Unit Name
+        </label>
+
+        <input
+            type="text"
+            id="lessonUnit"
+            class="lesson-input"
+            placeholder="Enter Unit Name"
+        >
+
+        <label class="lesson-label" for="lessonGrade">
+            2. Select Grade
+        </label>
+
+        <select id="lessonGrade" class="lesson-input">
+            <option value="Grade 6">Grade 6</option>
+            <option value="Grade 7">Grade 7</option>
+            <option value="Grade 8">Grade 8</option>
+            <option value="Grade 9">Grade 9</option>
+            <option value="Grade 10">Grade 10</option>
+            <option value="Grade 11">Grade 11</option>
+        </select>
+
+        <label class="lesson-label" for="lessonType">
+            3. Select Material Type
+        </label>
+
+        <select
+            id="lessonType"
+            class="lesson-input"
+            onchange="updateLessonFileType()"
+        >
+            <option value="PDF">PDF</option>
+            <option value="Photo">Photo</option>
+            <option value="Video">Video</option>
+            <option value="Poster">Poster</option>
+            <option value="Song">Song / Audio</option>
+        </select>
+
+        <label class="lesson-label" for="lessonFiles">
+            4. Select Files
+        </label>
+
+        <input
+            type="file"
+            id="lessonFiles"
+            class="lesson-input"
+            multiple
+        >
+
+        <p class="lesson-file-info" id="lessonFileInfo">
+            Select PDF files.
+        </p>
+
+        <!-- NEW: DOWNLOAD PERMISSION -->
+
+        <label class="lesson-label">
+            <input
+                type="checkbox"
+                id="allowLessonDownload"
+                checked
+            >
+            Allow students to download these files
+        </label>
+
+        <button
+            class="lesson-save"
+            onclick="saveLessonFiles()"
+        >
+            Save Learning Materials
+        </button>
+
+    </div>
+
+    <!-- VIEW MATERIALS -->
+
+    <div class="lesson-filter">
+
+        <label class="lesson-label" for="lessonGradeFilter">
+            View Lessons by Grade
+        </label>
+
+        <select
+            id="lessonGradeFilter"
+            class="lesson-input"
+            onchange="loadLessons()"
+        >
+            <option value="All">All Grades</option>
+            <option value="Grade 6">Grade 6</option>
+            <option value="Grade 7">Grade 7</option>
+            <option value="Grade 8">Grade 8</option>
+            <option value="Grade 9">Grade 9</option>
+            <option value="Grade 10">Grade 10</option>
+            <option value="Grade 11">Grade 11</option>
+        </select>
+
+    </div>
+
+    <div id="lessonList">
+        <p class="no-lessons">Loading learning materials...</p>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact page-section" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <h3>MATHEMATICS WITH SUDESH</h3>
+
+    <p>Learn • Practice • Achieve</p>
+
+    <div class="contact-numbers" id="contactNumbers"></div>
+
+    <button class="edit-btn" onclick="openContactEditor()">
+        Manage Phone Numbers
+    </button>
+
+    <div class="edit-area" id="contactEditArea">
+
+        <h3>Manage Phone Numbers</h3>
+
+        <div id="numberInputs"></div>
+
+        <button class="save-btn" onclick="saveContactNumbers()">
+            Save Numbers
+        </button>
+
+        <button class="cancel-btn" onclick="closeContactEditor()">
+            Close
+        </button>
+
+    </div>
+
+    <p>© 2026 Mathematics With Sudesh</p>
+
+</section>
+
+<footer>
+    <h3>MATHEMATICS WITH SUDESH</h3>
+    <p>Learn • Practice • Achieve</p>
+    <p>© 2026 Mathematics With Sudesh</p>
+</footer>
+
+<script>
+
+// SHOW ONE SECTION AT A TIME
+
+function showPage(pageId, clickedLink) {
+
+    document.querySelectorAll(".page-section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll("nav a").forEach(link => {
+        link.classList.remove("active");
+    });
+
+    if (clickedLink) {
+        clickedLink.classList.add("active");
+    }
+
+    document.getElementById("editArea").style.display = "none";
+
+    closeContactEditor();
+
+    window.scrollTo(0, 0);
+
+    if (pageId === "lessons") {
+        loadLessons();
+    }
+}
+
+// ABOUT CONTENT
+
+const defaultAbout = `
+MATHEMATICS WITH SUDESH
+
+Welcome to MATHEMATICS WITH SUDESH!
+
+Mathematics With Sudesh is a mathematics learning platform for students from Grade 6 to Grade 11.
+
+Our goal is to make mathematics easy, interesting, and enjoyable for every student.
+
+We explain mathematical concepts in a simple and clear way. Students can improve their mathematical knowledge through lessons, notes, videos, and practice activities.
+
+We believe that every student can learn mathematics with proper guidance and practice.
+
+Our Mission
+
+To help every student understand mathematics and achieve success.
+`;
+
+function loadAbout() {
+
+    const savedAbout = localStorage.getItem("sudeshAbout");
+
+    const content = savedAbout || defaultAbout;
+
+    document.getElementById("aboutContent").innerText = content;
+}
+
+function openEditor() {
+
+    const savedAbout = localStorage.getItem("sudeshAbout");
+
+    document.getElementById("aboutText").value =
+        savedAbout || defaultAbout;
+
+    document.getElementById("editArea").style.display = "block";
+}
+
+function saveAbout() {
+
+    const newAbout = document.getElementById("aboutText").value;
+
+    localStorage.setItem("sudeshAbout", newAbout);
+
+    document.getElementById("editArea").style.display = "none";
+
+    loadAbout();
+
+    alert("About details saved successfully!");
+}
+
+function cancelEdit() {
+    document.getElementById("editArea").style.display = "none";
+}
+
+// HOME BACKGROUND PHOTO MANAGEMENT
+
+function loadHomePhoto() {
+
+    const savedPhoto = localStorage.getItem("sudeshHomePhoto");
+
+    const photo = document.getElementById("homeBackground");
+
+    if (savedPhoto) {
+
+        photo.src = savedPhoto;
+        photo.style.display = "block";
+
+    } else {
+
+        photo.removeAttribute("src");
+        photo.style.display = "none";
+
+    }
+
+}
+
+function uploadHomePhoto(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+
+        alert("Please select an image file.");
+
+        event.target.value = "";
+
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        const img = new Image();
+
+        img.onload = function() {
+
+            const maxWidth = 1600;
+            const maxHeight = 1200;
+
+            let width = img.width;
+            let height = img.height;
+
+            const scale = Math.min(
+                1,
+                maxWidth / width,
+                maxHeight / height
+            );
+
+            width = Math.round(width * scale);
+            height = Math.round(height * scale);
+
+            const canvas = document.createElement("canvas");
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext("2d");
+
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const imageData = canvas.toDataURL(
+                "image/jpeg",
+                0.82
+            );
+
+            try {
+
+                localStorage.setItem(
+                    "sudeshHomePhoto",
+                    imageData
+                );
+
+                loadHomePhoto();
+
+                alert("Background photo saved successfully!");
+
+            } catch (error) {
+
+                alert(
+                    "Photo is too large to save. Please choose a smaller image."
+                );
+
+            }
+
+        };
+
+        img.onerror = function() {
+
+            alert("Unable to load this image.");
+
+        };
+
+        img.src = e.target.result;
+
+    };
+
+    reader.readAsDataURL(file);
+
+    event.target.value = "";
+
+}
+
+function deleteHomePhoto() {
+
+    const savedPhoto = localStorage.getItem("sudeshHomePhoto");
+
+    if (!savedPhoto) {
+
+        alert("There is no photo to remove.");
+
+        return;
+    }
+
+    if (confirm("Are you sure you want to remove the Home background photo?")) {
+
+        localStorage.removeItem("sudeshHomePhoto");
+
+        loadHomePhoto();
+
+        alert("Background photo removed successfully!");
+
+    }
+
+}
+
+// CONTACT NUMBER MANAGEMENT
+
+function getContactNumbers() {
+
+    try {
+
+        const numbers = JSON.parse(
+            localStorage.getItem("sudeshContactNumbers") || "[]"
+        );
+
+        return Array.isArray(numbers) ? numbers.slice(0, 4) : [];
+
+    } catch (error) {
+
+        return [];
+
+    }
+}
+
+function loadContactNumbers() {
+
+    const numbers = getContactNumbers();
+
+    const container = document.getElementById("contactNumbers");
+
+    container.innerHTML = "";
+
+    numbers.forEach(number => {
+
+        const p = document.createElement("div");
+
+        p.className = "contact-number";
+
+        const link = document.createElement("a");
+
+        link.href = "tel:" + number;
+        link.textContent = number;
+
+        p.appendChild(link);
+
+        container.appendChild(p);
+
+    });
+
+}
+
+function openContactEditor() {
+
+    const numbers = getContactNumbers();
+
+    const container = document.getElementById("numberInputs");
+
+    container.innerHTML = "";
+
+    for (let i = 0; i < 4; i++) {
+
+        const input = document.createElement("input");
+
+        input.type = "tel";
+        input.className = "number-input";
+        input.placeholder = "Phone Number " + (i + 1);
+        input.value = numbers[i] || "";
+        input.id = "contactNumber" + i;
+
+        container.appendChild(input);
+
+    }
+
+    document.getElementById("contactEditArea").style.display = "block";
+
+}
+
+function saveContactNumbers() {
+
+    const numbers = [];
+
+    for (let i = 0; i < 4; i++) {
+
+        const number = document.getElementById(
+            "contactNumber" + i
+        ).value.trim();
+
+        if (number !== "") {
+
+            numbers.push(number);
+
+        }
+
+    }
+
+    localStorage.setItem(
+        "sudeshContactNumbers",
+        JSON.stringify(numbers)
+    );
+
+    loadContactNumbers();
+
+    closeContactEditor();
+
+    alert("Contact numbers saved successfully!");
+
+}
+
+function closeContactEditor() {
+
+    document.getElementById("contactEditArea").style.display = "none";
+
+}
+
+// ========================================
+// LESSONS DATABASE - INDEXEDDB
+// ========================================
+
+const LESSON_DB_NAME = "SudeshLessonsDatabase";
+const LESSON_STORE_NAME = "learningMaterials";
+
+let lessonDatabase = null;
+let lessonObjectUrls = [];
+
+function openLessonDatabase() {
+
+    return new Promise((resolve, reject) => {
+
+        const request = indexedDB.open(LESSON_DB_NAME, 1);
+
+        request.onupgradeneeded = function(event) {
+
+            const db = event.target.result;
+
+            if (!db.objectStoreNames.contains(LESSON_STORE_NAME)) {
+
+                db.createObjectStore(LESSON_STORE_NAME, {
+                    keyPath: "id",
+                    autoIncrement: true
+                });
+
+            }
+
+        };
+
+        request.onsuccess = function(event) {
+
+            lessonDatabase = event.target.result;
+
+            resolve(lessonDatabase);
+
+        };
+
+        request.onerror = function() {
+
+            reject(request.error);
+
+        };
+
+    });
+
+}
+
+// ACCEPTED FILE TYPES
+
+function updateLessonFileType() {
+
+    const type = document.getElementById("lessonType").value;
+    const input = document.getElementById("lessonFiles");
+    const info = document.getElementById("lessonFileInfo");
+
+    input.value = "";
+
+    if (type === "PDF") {
+
+        input.accept = ".pdf,application/pdf";
+        info.textContent = "Select PDF files.";
+
+    } else if (type === "Photo") {
+
+        input.accept = "image/*";
+        info.textContent = "Select image files.";
+
+    } else if (type === "Video") {
+
+        input.accept = "video/*";
+        info.textContent = "Select video files.";
+
+    } else if (type === "Poster") {
+
+        input.accept = "image/*";
+        info.textContent = "Select poster image files.";
+
+    } else if (type === "Song") {
+
+        input.accept = "audio/*";
+        info.textContent = "Select audio or song files.";
+
+    }
+
+}
+
+// CHECK FILE TYPE
+
+function isCorrectLessonFile(file, type) {
+
+    if (type === "PDF") {
+        return file.type === "application/pdf" ||
+               file.name.toLowerCase().endsWith(".pdf");
+    }
+
+    if (type === "Photo" || type === "Poster") {
+        return file.type.startsWith("image/");
+    }
+
+    if (type === "Video") {
+        return file.type.startsWith("video/");
+    }
+
+    if (type === "Song") {
+        return file.type.startsWith("audio/");
+    }
+
+    return false;
+}
+
+// SAVE LEARNING MATERIALS
+
+async function saveLessonFiles() {
+
+    const unit = document.getElementById("lessonUnit").value.trim();
+    const grade = document.getElementById("lessonGrade").value;
+    const type = document.getElementById("lessonType").value;
+    const fileInput = document.getElementById("lessonFiles");
+
+    const allowDownload =
+        document.getElementById("allowLessonDownload").checked;
+
+    const files = Array.from(fileInput.files);
+
+    if (unit === "") {
+
+        alert("Please enter the Unit Name.");
+
+        document.getElementById("lessonUnit").focus();
+
+        return;
+    }
+
+    if (files.length === 0) {
+
+        alert("Please select at least one file.");
+
+        return;
+    }
+
+    for (const file of files) {
+
+        if (!isCorrectLessonFile(file, type)) {
+
+            alert(
+                "The selected file does not match the chosen material type."
+            );
+
+            return;
+        }
+
+    }
+
+    try {
+
+        if (!lessonDatabase) {
+            await openLessonDatabase();
+        }
+
+        const transaction = lessonDatabase.transaction(
+            LESSON_STORE_NAME,
+            "readwrite"
+        );
+
+        const store = transaction.objectStore(LESSON_STORE_NAME);
+
+        files.forEach(file => {
+
+            store.add({
+                grade: grade,
+                unit: unit,
+                type: type,
+                fileName: file.name,
+                file: file,
+                allowDownload: allowDownload,
+                date: new Date().toISOString()
+            });
+
+        });
+
+        transaction.oncomplete = function() {
+
+            document.getElementById("lessonUnit").value = "";
+            fileInput.value = "";
+
+            // Keep the default download permission ON
+            document.getElementById("allowLessonDownload").checked = true;
+
+            alert("Learning materials saved successfully!");
+
+            loadLessons();
+
+        };
+
+        transaction.onerror = function() {
+
+            alert("Unable to save files. Browser storage may be full.");
+
+        };
+
+    } catch (error) {
+
+        alert(
+            "Unable to open the Lessons database. Please try again."
+        );
+
+        console.error(error);
+
+    }
+
+}
+
+// GET ALL MATERIALS
+
+function getAllLessonMaterials() {
+
+    return new Promise((resolve, reject) => {
+
+        if (!lessonDatabase) {
+            reject("Database is not ready.");
+            return;
+        }
+
+        const transaction = lessonDatabase.transaction(
+            LESSON_STORE_NAME,
+            "readonly"
+        );
+
+        const store = transaction.objectStore(LESSON_STORE_NAME);
+
+        const request = store.getAll();
+
+        request.onsuccess = function() {
+
+            resolve(request.result);
+
+        };
+
+        request.onerror = function() {
+
+            reject(request.error);
+
+        };
+
+    });
+
+}
+
+// ========================================
+// NEW: CHANGE DOWNLOAD PERMISSION
+// ========================================
+
+async function changeLessonDownloadPermission(id, currentPermission) {
+
+    try {
+
+        if (!lessonDatabase) {
+            await openLessonDatabase();
+        }
+
+        const transaction = lessonDatabase.transaction(
+            LESSON_STORE_NAME,
+            "readwrite"
+        );
+
+        const store = transaction.objectStore(LESSON_STORE_NAME);
+
+        const request = store.get(id);
+
+        request.onsuccess = function() {
+
+            const material = request.result;
+
+            if (!material) {
+                alert("Material not found.");
+                return;
+            }
+
+            material.allowDownload = !currentPermission;
+
+            store.put(material);
+
+        };
+
+        transaction.oncomplete = function() {
+
+            loadLessons();
+
+            alert(
+                currentPermission
+                ? "Student download permission turned OFF."
+                : "Student download permission turned ON."
+            );
+
+        };
+
+        transaction.onerror = function() {
+
+            alert("Unable to change download permission.");
+
+        };
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Unable to change download permission.");
+
+    }
+
+}
+
+// LOAD AND DISPLAY LESSONS
+
+async function loadLessons() {
+
+    const container = document.getElementById("lessonList");
+
+    if (!container) {
+        return;
+    }
+
+    container.innerHTML = "<p class='no-lessons'>Loading...</p>";
+
+    try {
+
+        if (!lessonDatabase) {
+            await openLessonDatabase();
+        }
+
+        const materials = await getAllLessonMaterials();
+
+        const selectedGrade =
+            document.getElementById("lessonGradeFilter").value;
+
+        const filtered = materials.filter(item => {
+
+            return selectedGrade === "All" ||
+                   item.grade === selectedGrade;
+
+        });
+
+        lessonObjectUrls.forEach(url => URL.revokeObjectURL(url));
+
+        lessonObjectUrls = [];
+
+        container.innerHTML = "";
+
+        if (filtered.length === 0) {
+
+            container.innerHTML =
+                "<p class='no-lessons'>No learning materials added yet.</p>";
+
+            return;
+        }
+
+        // GROUP MATERIALS BY GRADE AND UNIT
+
+        const groups = {};
+
+        filtered.forEach(item => {
+
+            const key = item.grade + "||" + item.unit;
+
+            if (!groups[key]) {
+                groups[key] = [];
+            }
+
+            groups[key].push(item);
+
+        });
+
+        Object.keys(groups).forEach(key => {
+
+            const items = groups[key];
+
+            const first = items[0];
+
+            const group = document.createElement("div");
+            group.className = "lesson-group";
+
+            const heading = document.createElement("h3");
+
+            heading.textContent =
+                first.grade + " - " + first.unit;
+
+            group.appendChild(heading);
+
+            items.forEach(item => {
+
+                const itemBox = document.createElement("div");
+                itemBox.className = "lesson-item";
+
+                const title = document.createElement("h4");
+
+                title.textContent =
+                    item.type + " : " + item.fileName;
+
+                itemBox.appendChild(title);
+
+                const fileUrl = URL.createObjectURL(item.file);
+
+                lessonObjectUrls.push(fileUrl);
+
+                // PDF
+
+                if (item.type === "PDF") {
+
+                    const link = document.createElement("a");
+
+                    link.href = fileUrl;
+                    link.target = "_blank";
+                    link.rel = "noopener";
+                    link.className = "lesson-link";
+                    link.textContent = "Open PDF";
+
+                    itemBox.appendChild(link);
+
+                }
+
+                // PHOTO OR POSTER
+
+                else if (
+                    item.type === "Photo" ||
+                    item.type === "Poster"
+                ) {
+
+                    const img = document.createElement("img");
+
+                    img.src = fileUrl;
+                    img.alt = item.fileName;
+                    img.className = "lesson-media";
+
+                    itemBox.appendChild(img);
+
+                }
+
+                // VIDEO
+
+                else if (item.type === "Video") {
+
+                    const video = document.createElement("video");
+
+                    video.src = fileUrl;
+                    video.controls = true;
+                    video.className = "lesson-media";
+
+                    itemBox.appendChild(video);
+
+                }
+
+                // SONG / AUDIO
+
+                else if (item.type === "Song") {
+
+                    const audio = document.createElement("audio");
+
+                    audio.src = fileUrl;
+                    audio.controls = true;
+                    audio.className = "lesson-audio";
+
+                    itemBox.appendChild(audio);
+
+                }
+
+                // DOWNLOAD BUTTON - SHOW ONLY IF ALLOWED
+
+                // Old materials without this setting remain downloadable.
+                const allowDownload = item.allowDownload !== false;
+
+                if (allowDownload) {
+
+                    const download = document.createElement("a");
+
+                    download.href = fileUrl;
+                    download.download = item.fileName;
+                    download.className = "lesson-link";
+                    download.textContent = "Download";
+
+                    itemBox.appendChild(download);
+
+                }
+
+                // CHANGE DOWNLOAD PERMISSION BUTTON
+
+                const permissionButton = document.createElement("button");
+
+                permissionButton.className = "lesson-link";
+
+                permissionButton.style.border = "none";
+                permissionButton.style.cursor = "pointer";
+                permissionButton.style.marginLeft = "7px";
+
+                permissionButton.textContent = allowDownload
+                    ? "Turn Download OFF"
+                    : "Turn Download ON";
+
+                permissionButton.onclick = function() {
+
+                    changeLessonDownloadPermission(
+                        item.id,
+                        allowDownload
+                    );
+
+                };
+
+                itemBox.appendChild(permissionButton);
+
+                // DELETE BUTTON
+
+                const deleteButton = document.createElement("button");
+
+                deleteButton.className = "lesson-delete";
+                deleteButton.textContent = "Delete";
+
+                deleteButton.onclick = function() {
+
+                    deleteLessonMaterial(item.id);
+
+                };
+
+                itemBox.appendChild(deleteButton);
+
+                group.appendChild(itemBox);
+
+            });
+
+            container.appendChild(group);
+
+        });
+
+    } catch (error) {
+
+        container.innerHTML =
+            "<p class='no-lessons'>Unable to load learning materials.</p>";
+
+        console.error(error);
+
+    }
+
+}
+
+// DELETE MATERIAL
+
+async function deleteLessonMaterial(id) {
+
+    if (!confirm("Are you sure you want to delete this material?")) {
+        return;
+    }
+
+    try {
+
+        if (!lessonDatabase) {
+            await openLessonDatabase();
+        }
+
+        const transaction = lessonDatabase.transaction(
+            LESSON_STORE_NAME,
+            "readwrite"
+        );
+
+        const store = transaction.objectStore(LESSON_STORE_NAME);
+
+        store.delete(id);
+
+        transaction.oncomplete = function() {
+
+            alert("Material deleted successfully!");
+
+            loadLessons();
+
+        };
+
+        transaction.onerror = function() {
+
+            alert("Unable to delete this material.");
+
+        };
+
+    } catch (error) {
+
+        alert("Unable to delete this material.");
+
+    }
+
+}
+
+// LOAD SAVED INFORMATION
+
+loadAbout();
+loadContactNumbers();
+loadHomePhoto();
+
+openLessonDatabase()
+    .then(() => {
+        loadLessons();
+    })
+    .catch(error => {
+        console.error("Lessons database error:", error);
+
+        document.getElementById("lessonList").innerHTML =
+            "<p class='no-lessons'>Lessons storage could not be opened.</p>";
+    });
+
+</script>
+
+</body>
+</html>
+

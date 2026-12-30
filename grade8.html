@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 8 - Mathematics With Sudesh</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f6fc;
+    color: #17365d;
+}
+
+header {
+    background: #102b50;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+nav {
+    background: #1d4778;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+button {
+    background: #2675b9;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #102b50;
+}
+
+.hero {
+    background: #dcecff;
+    text-align: center;
+    padding: 55px 15px;
+    margin: 30px auto;
+    max-width: 1050px;
+    border-radius: 18px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px #ddd;
+    overflow-wrap: anywhere;
+}
+
+.card h3 {
+    color: #2675b9;
+}
+
+.card button {
+    margin-top: 10px;
+}
+
+.card a {
+    display: block;
+    margin: 15px 0;
+    color: #2675b9;
+    font-weight: bold;
+}
+
+.card video {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+.dashboard {
+    display: none;
+    background: white;
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #ccd5e2;
+}
+
+.dashboard input,
+.dashboard textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 18px;
+    border: 1px solid #bdcadd;
+    border-radius: 7px;
+    font-family: Arial;
+}
+
+.dashboard textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.delete {
+    background: #c0392b;
+}
+
+footer {
+    background: #102b50;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+@media(max-width: 600px) {
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .dashboard {
+        margin: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>MATHEMATICS WITH SUDESH</h1>
+<p>Learn Mathematics Easily</p>
+</header>
+
+<nav>
+<a href="index.html">← Back to Home</a>
+<button onclick="openDashboard()">Teacher Dashboard</button>
+</nav>
+
+<section class="hero">
+<h1>Grade 8 MATHEMATICS</h1>
+<p>Welcome to Your Mathematics Learning Journey!</p>
+<p>Learn • Practice • Achieve</p>
+</section>
+
+<div class="dashboard" id="dashboard">
+
+<h2>Teacher Dashboard</h2>
+<p>Add a new mathematics lesson below.</p>
+
+<label>Lesson Name</label>
+<input id="lessonName" placeholder="Example: Number Patterns">
+
+<label>Lesson Description</label>
+<input id="lessonDescription" placeholder="Enter lesson description">
+
+<label>Lesson Notes</label>
+<textarea id="lessonNotes" placeholder="Enter lesson notes"></textarea>
+
+<label>Upload PDF</label>
+<input type="file" id="lessonPDF" accept=".pdf,application/pdf">
+
+<label>Upload Video</label>
+<input type="file" id="lessonVideo" accept="video/*">
+
+<button id="addLessonButton" onclick="addLesson()">+ Add Lesson</button>
+<button onclick="closeDashboard()">Close</button>
+
+</div>
+
+<div class="container">
+<h2 style="text-align:center">Grade 8 Lessons</h2>
+<div class="grid" id="lessonList"></div>
+</div>
+
+<footer>
+<h3>MATHEMATICS WITH SUDESH</h3>
+<p>Learn • Practice • Achieve</p>
+</footer>
+
+<script>
+
+// DATABASE FOR PDF AND VIDEO FILES
+
+function openFileDB() {
+    return new Promise((resolve, reject) => {
+        let request = indexedDB.open("SudeshMathsDB8", 1);
+
+        request.onupgradeneeded = function(event) {
+            let db = event.target.result;
+
+            if (!db.objectStoreNames.contains("lessonFiles")) {
+                db.createObjectStore("lessonFiles", {
+                    keyPath: "id"
+                });
+            }
+        };
+
+        request.onsuccess = function() {
+            resolve(request.result);
+        };
+
+        request.onerror = function() {
+            reject(request.error);
+        };
+    });
+}
+
+async function saveLessonFile(id, file) {
+    let db = await openFileDB();
+
+    return new Promise((resolve, reject) => {
+        let transaction = db.transaction("lessonFiles", "readwrite");
+
+        transaction.objectStore("lessonFiles").put({
+            id: id,
+            file: file
+        });
+
+        transaction.oncomplete = () => {
+            db.close();
+            resolve();
+        };
+
+        transaction.onerror = () => {
+            db.close();
+            reject(transaction.error);
+        };
+
+        transaction.onabort = () => {
+            db.close();
+            reject(transaction.error);
+        };
+    });
+}
+
+async function getLessonFile(id) {
+    let db = await openFileDB();
+
+    return new Promise((resolve, reject) => {
+        let transaction = db.transaction("lessonFiles", "readonly");
+
+        let request = transaction.objectStore("lessonFiles").get(id);
+
+        request.onsuccess = () => {
+            let result = request.result;
+            db.close();
+            resolve(result ? result.file : null);
+        };
+
+        request.onerror = () => {
+            db.close();
+            reject(request.error);
+        };
+    });
+}
+
+async function deleteLessonFile(id) {
+    if (!id) return;
+
+    let db = await openFileDB();
+
+    return new Promise((resolve, reject) => {
+        let transaction = db.transaction("lessonFiles", "readwrite");
+
+        transaction.objectStore("lessonFiles").delete(id);
+
+        transaction.oncomplete = () => {
+            db.close();
+            resolve();
+        };
+
+        transaction.onerror = () => {
+            db.close();
+            reject(transaction.error);
+        };
+    });
+}
+
+// Grade 8 LESSON DATA
+
+let lessons = [];
+
+try {
+    lessons = JSON.parse(
+        localStorage.getItem("grade8Lessons") || "[]"
+    );
+
+    if (!Array.isArray(lessons)) {
+        lessons = [];
+    }
+
+} catch (error) {
+    lessons = [];
+}
+
+function saveLessons() {
+    localStorage.setItem(
+        "grade8Lessons",
+        JSON.stringify(lessons)
+    );
+}
+
+// DASHBOARD
+
+function openDashboard() {
+    document.getElementById("dashboard").style.display = "block";
+}
+
+function closeDashboard() {
+    document.getElementById("dashboard").style.display = "none";
+}
+
+// ADD NEW LESSON
+
+async function addLesson() {
+
+    let name = document.getElementById("lessonName").value.trim();
+    let description = document.getElementById("lessonDescription").value.trim();
+    let notes = document.getElementById("lessonNotes").value.trim();
+
+    let pdf = document.getElementById("lessonPDF").files[0];
+    let video = document.getElementById("lessonVideo").files[0];
+
+    if (!name) {
+        alert("Please enter a lesson name.");
+        return;
+    }
+
+    if (pdf && pdf.type !== "application/pdf") {
+        alert("Please select a PDF file.");
+        return;
+    }
+
+    if (video && !video.type.startsWith("video/")) {
+        alert("Please select a video file.");
+        return;
+    }
+
+    let button = document.getElementById("addLessonButton");
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    let lessonId = Date.now().toString() + "_" +
+        Math.random().toString(36).slice(2);
+
+    let pdfId = pdf ? lessonId + "_pdf" : "";
+    let videoId = video ? lessonId + "_video" : "";
+
+    try {
+        if (pdf) {
+            await saveLessonFile(pdfId, pdf);
+        }
+
+        if (video) {
+            await saveLessonFile(videoId, video);
+        }
+
+        lessons.push({
+            id: lessonId,
+            name: name,
+            description: description,
+            notes: notes,
+            pdfId: pdfId,
+            pdfName: pdf ? pdf.name : "",
+            videoId: videoId,
+            videoName: video ? video.name : ""
+        });
+
+        saveLessons();
+        await showLessons();
+
+        document.getElementById("lessonName").value = "";
+        document.getElementById("lessonDescription").value = "";
+        document.getElementById("lessonNotes").value = "";
+        document.getElementById("lessonPDF").value = "";
+        document.getElementById("lessonVideo").value = "";
+
+        alert("Lesson added successfully!");
+
+    } catch (error) {
+        console.error(error);
+        alert("Saving failed. Please try again.");
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "+ Add Lesson";
+    }
+}
+
+// DISPLAY LESSONS
+
+async function showLessons() {
+
+    let list = document.getElementById("lessonList");
+    list.innerHTML = "";
+
+    for (const [index, lesson] of lessons.entries()) {
+
+        let card = document.createElement("div");
+        card.className = "card";
+
+        let number = document.createElement("h3");
+        number.textContent =
+            "LESSON " + String(index + 1).padStart(2, "0");
+
+        let title = document.createElement("h2");
+        title.textContent = lesson.name || "";
+
+        let description = document.createElement("p");
+        description.textContent = lesson.description || "";
+
+        let view = document.createElement("button");
+        view.textContent = "View Notes";
+
+        view.onclick = function() {
+            alert(lesson.notes || "No notes added yet.");
+        };
+
+        card.append(number, title, description, view);
+
+        // PDF DISPLAY
+
+        if (lesson.pdfId) {
+            try {
+                let pdfFile = await getLessonFile(lesson.pdfId);
+
+                if (pdfFile) {
+                    let pdfLink = document.createElement("a");
+                    pdfLink.textContent = "Open PDF: " + lesson.pdfName;
+                    pdfLink.href = URL.createObjectURL(pdfFile);
+                    pdfLink.target = "_blank";
+                    pdfLink.rel = "noopener";
+                    card.appendChild(pdfLink);
+                } else {
+                    let message = document.createElement("p");
+                    message.textContent = "PDF file not found.";
+                    card.appendChild(message);
+                }
+
+            } catch (error) {
+                console.error("PDF error:", error);
+            }
+        }
+
+        // VIDEO DISPLAY
+
+        if (lesson.videoId) {
+            try {
+                let videoFile = await getLessonFile(lesson.videoId);
+
+                if (videoFile) {
+                    let video = document.createElement("video");
+                    video.src = URL.createObjectURL(videoFile);
+                    video.controls = true;
+                    video.preload = "metadata";
+                    card.appendChild(video);
+                } else {
+                    let message = document.createElement("p");
+                    message.textContent = "Video file not found.";
+                    card.appendChild(message);
+                }
+
+            } catch (error) {
+                console.error("Video error:", error);
+            }
+        }
+
+        // DELETE LESSON
+
+        let remove = document.createElement("button");
+        remove.textContent = "Delete";
+        remove.className = "delete";
+
+        remove.onclick = async function() {
+            if (confirm("Delete this lesson?")) {
+                try {
+                    await deleteLessonFile(lesson.pdfId);
+                    await deleteLessonFile(lesson.videoId);
+
+                    lessons.splice(index, 1);
+                    saveLessons();
+                    await showLessons();
+
+                } catch (error) {
+                    console.error(error);
+                    alert("Could not delete the lesson.");
+                }
+            }
+        };
+
+        card.appendChild(remove);
+        list.appendChild(card);
+    }
+}
+
+// LOAD LESSONS
+
+showLessons().catch(error => {
+    console.error(error);
+    alert("Could not load lessons.");
+});
+
+</script>
+
+</body>
+</html>
